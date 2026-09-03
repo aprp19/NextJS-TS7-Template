@@ -21,6 +21,15 @@ Feature code lives under `src/modules/{name}/`. Routes in `src/app/` only re-exp
 ### Repository tree (current)
 
 ```
+.agents/
+└── skills/
+    └── {name}/
+        ├── SKILL.md          # read before related work
+        └── rules/            # optional rule packs (Vercel skills)
+
+.cursor/
+└── mcp.json                  # MCP server config (shadcn)
+
 src/
 ├── app/
 │   ├── layout.tsx              # root layout — QueryProvider, fonts, globals
@@ -92,9 +101,11 @@ Nested routes are fine (`app/logs/[id]/page.tsx`); keep modules flat (`modules/l
 | `src/app/**` | Routing only — compose from `@/modules/{name}` |
 | `src/modules/{name}/` | Feature boundary (UI, API, queries, locale, stores) |
 | `src/lib/` | Shared infra — never import from modules |
-| `src/components/ui/` | Shared design primitives (shadcn) |
+| `src/components/ui/` | Shared design primitives — add via shadcn MCP into `components/ui/` |
 | `src/components/providers/` | App-level React providers |
 | `src/hooks/` | Generic hooks with no domain imports |
+| `.agents/skills/{name}/SKILL.md` | Agent playbooks — read before related UI or React work |
+| `.cursor/mcp.json` | shadcn MCP — component discovery and install |
 
 ## When to use what
 
@@ -105,7 +116,7 @@ Nested routes are fine (`app/logs/[id]/page.tsx`); keep modules flat (`modules/l
 | UI-only state (sidebar, draft, tabs)     | Zustand                                          | `modules/{name}/stores/*.store.ts`                                        |
 | Feature UI                               | React components                                 | `modules/{name}/components/`                                              |
 | Route page                               | Thin composition                                 | `app/**/page.tsx` → `@/modules/{name}`                                    |
-| Shared design primitives                 | shadcn/ui                                        | `components/ui/`                                                          |
+| Shared design primitives                 | shadcn/ui via MCP                                | `components/ui/` — see MCP tools section below                            |
 | Server Component data                    | call `*.api.ts` directly                         | page/layout server component                                              |
 | Hide API keys / proxy                    | Route Handler                                    | `app/api/{route}/route.ts`                                                |
 | SSE / WebSocket streaming                | Custom hook                                      | `modules/{name}/hooks/` — **not** TanStack Query                          |
@@ -173,3 +184,56 @@ Clickable UI cursor?      → cursor-pointer on interactive elements; see ui-int
 ```
 
 <!-- END:architecture-rules -->
+
+<!-- BEGIN:agent-skills -->
+
+# Agent skills
+
+When a task matches a skill below, read that skill's `SKILL.md` **before** implementing related work.
+
+| Skill | Path | When to use |
+| ----- | ---- | ----------- |
+| vercel-react-best-practices | `.agents/skills/vercel-react-best-practices/SKILL.md` | React/Next.js write, review, refactor; data fetching; bundle/performance |
+| vercel-composition-patterns | `.agents/skills/vercel-composition-patterns/SKILL.md` | Boolean-prop refactors; compound components; flexible component APIs |
+| web-design-guidelines | `.agents/skills/web-design-guidelines/SKILL.md` | UI review, accessibility audit, UX best-practice checks |
+| frontend-design | `.agents/skills/frontend-design/SKILL.md` | Distinctive, brief-driven aesthetics (marketing/product surfaces) |
+| design-taste-frontend | `.agents/skills/design-taste-frontend/SKILL.md` | Landing pages, portfolios, redesigns — anti-slop |
+| high-end-visual-design | `.agents/skills/high-end-visual-design/SKILL.md` | Agency-tier visuals, cinematic motion, premium layouts |
+| minimalist-ui | `.agents/skills/minimalist-ui/SKILL.md` | Editorial minimal / utilitarian workspace UI |
+
+## Choosing a design skill
+
+Pick **one primary** design skill per task:
+
+| If the task is… | Start with |
+| --------------- | ---------- |
+| Landing page, portfolio, or redesign | `design-taste-frontend` |
+| Distinctive marketing UI from a creative brief | `frontend-design` |
+| Premium / Awwwards-style motion and layout | `high-end-visual-design` |
+| Clean editorial minimal (Notion/Linear-like) | `minimalist-ui` |
+| Review existing UI for accessibility/UX | `web-design-guidelines` |
+
+Stack code skills with design: `vercel-react-best-practices` (+ optionally `vercel-composition-patterns`) alongside one design skill.
+
+## Rules
+
+1. Read matching `SKILL.md` before coding — do not guess from memory.
+2. Keep detailed rules in `.agents/skills/` only; AGENTS.md is the index.
+3. New skills → `.agents/skills/{name}/SKILL.md` + register in this table.
+
+<!-- END:agent-skills -->
+
+<!-- BEGIN:mcp-tools -->
+
+# MCP tools
+
+Project MCP is configured in [`.cursor/mcp.json`](.cursor/mcp.json) (**shadcn**).
+
+When adding or looking up UI components from registries:
+
+1. Use the **shadcn MCP** server (`shadcn`).
+2. Discover tool schemas first, then invoke — search/list/view items, get add commands, pull usage examples, and run the audit checklist after adding components.
+3. Do not invent component APIs when MCP can provide them.
+4. Add shared primitives to [`src/components/ui/`](src/components/ui/) per architecture rules; run `shadcn init` / MCP add on first use if `components.json` is missing.
+
+<!-- END:mcp-tools -->
