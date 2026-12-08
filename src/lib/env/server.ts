@@ -5,7 +5,7 @@ import { z } from "zod";
 const serverEnvSchema = z.object({
   APP_ENV: z.enum(["DEV", "PROD", "STAG"]).default("DEV"),
   APP_PORT: z.coerce.number().int().positive().default(3000),
-  NEXT_PUBLIC_API_URL: z.string().url().default("http://localhost:8080/api"),
+  NEXT_PUBLIC_API_URL: z.url({ protocol: /^https?$/ }).default("http://localhost:8080"),
 });
 
 export const serverEnv = serverEnvSchema.parse({

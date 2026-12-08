@@ -16,6 +16,6 @@ export const useLocaleStore = create<LocaleState>()(
       locale: "id",
       setLocale: (locale) => set({ locale }),
     }),
-    { name: "fe-hub-logs-locale" },
+    { name: "nextjs-ts7-template-locale" },
   ),
 );

@@ -23,6 +23,7 @@
     "react/jsx-no-target-blank": "off",
     "nextjs/no-html-link-for-pages": "error",
     "nextjs/no-sync-scripts": "error",
+    "typescript/no-deprecated": "error",
     "typescript/no-unused-vars": "warn",
     "typescript/no-unused-expressions": "warn"
   }
