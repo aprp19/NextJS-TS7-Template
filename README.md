@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## TypeScript 7
+
+This template uses the native TypeScript 7 compiler.
+
+- `npm run typecheck` generates Next.js route types, then runs `tsc`.
+- `npm run build` type-checks with the same `tsc`.
+- `npm run lint` runs type-aware rules through `oxlint-tsgolint`.
+- In VS Code or Cursor, install the recommended `TypeScriptTeam.native-preview` extension to use TS 7 in the editor. TS 7.0 does not load language service plugins, so the Next.js editor plugin listed in `tsconfig.json` is inactive there.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
